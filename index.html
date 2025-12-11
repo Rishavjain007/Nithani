@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nathani Decorators - Premium Tent House & Event Decoration Services in Jaipur</title>
+    <meta name="description" content="Nathani Decorators offers premium tent house and event decoration services in Jaipur. Wedding decorations, birthday parties, corporate events, and religious functions with 15+ years experience.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'script': ['Dancing Script', 'cursive']
+                    },
+                    colors: {
+                        'royal': '#1e3a8a',
+                        'gold': '#f59e0b',
+                        'cream': '#fef7ed',
+                        'rose': '#fecdd3',
+                        'sage': '#84cc16',
+                        'maroon': '#7c2d12'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        .gradient-text {
+            background: linear-gradient(45deg, #f59e0b, #fef7ed, #f59e0b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .card-hover:hover {
+            transform: rotateX(5deg) rotateY(5deg) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8), rgba(245, 158, 11, 0.6)),
+                        url('resources/hero-image.png') center/cover no-repeat;
+            min-height: 100vh;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .particle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="font-body text-gray-800 overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-display font-bold text-royal">Nathani Decorators</h1>
+                    <p class="text-sm text-gray-600">Premium Tent House Services</p>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-royal font-medium hover:text-gold transition-colors duration-300">Home</a>
+                        <a href="services.html" class="text-gray-700 hover:text-gold transition-colors duration-300">Services</a>
+                        <a href="gallery.html" class="text-gray-700 hover:text-gold transition-colors duration-300">Gallery</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-gold transition-colors duration-300">Contact</a>
+                        <a href="tel:07340506208" class="bg-gold text-white px-6 py-2 rounded-full hover:bg-yellow-500 transition-colors duration-300">Call Now</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-gold focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-20 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-royal font-medium hover:text-gold transition-colors duration-300">Home</a>
+                <a href="services.html" class="block text-gray-700 hover:text-gold transition-colors duration-300">Services</a>
+                <a href="gallery.html" class="block text-gray-700 hover:text-gold transition-colors duration-300">Gallery</a>
+                <a href="contact.html" class="block text-gray-700 hover:text-gold transition-colors duration-300">Contact</a>
+                <a href="tel:07340506208" class="block bg-gold text-white px-6 py-2 rounded-full text-center hover:bg-yellow-500 transition-colors duration-300">Call Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg relative flex items-center justify-center">
+        <div class="particle-bg" id="particles"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 gradient-text">
+                Nathani Decorators
+            </h1>
+            <p class="text-xl md:text-2xl mb-4 font-medium">
+                Creating Magical Moments Since 2010
+            </p>
+            <p class="text-lg md:text-xl mb-8 opacity-90">
+                Premium Tent House & Event Decoration Services in Jaipur
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="services.html" class="bg-gold text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-yellow-500 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    Explore Our Services
+                </a>
+                <a href="tel:07340506208" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-royal transition-all duration-300">
+                    Call: 073405 06208
+                </a>
+            </div>
+            <div class="mt-12">
+                <div class="animate-bounce">
+                    <svg class="w-6 h-6 mx-auto text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-royal mb-6">
+                    About Nathani Decorators
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    With over 15 years of experience in the event decoration industry, we specialize in creating unforgettable moments for your special occasions. Our team of skilled professionals brings creativity, passion, and attention to detail to every event.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gold text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+                        500+
+                    </div>
+                    <h3 class="text-2xl font-semibold text-royal mb-2">Events Completed</h3>
+                    <p class="text-gray-600">Successfully decorated and managed over 500 events across Jaipur</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gold text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+                        1000+
+                    </div>
+                    <h3 class="text-2xl font-semibold text-royal mb-2">Happy Clients</h3>
+                    <p class="text-gray-600">Thousands of satisfied customers who trust our services</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gold text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+                        15+
+                    </div>
+                    <h3 class="text-2xl font-semibold text-royal mb-2">Years Experience</h3>
+                    <p class="text-gray-600">Over a decade of expertise in event decoration industry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="py-20 bg-gradient-to-br from-cream to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-royal mb-6">
+                    Our Services
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From intimate gatherings to grand celebrations, we offer comprehensive decoration services tailored to your vision and budget.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Wedding Decorations -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="resources/wedding-1.jpg" alt="Wedding Decoration" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Wedding Decorations</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Elegant mandap setups, floral arrangements, and stage decorations for your dream wedding.</p>
+                        <div class="text-gold font-semibold">Starting from ₹25,000</div>
+                    </div>
+                </div>
+                
+                <!-- Birthday Parties -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="resources/birthday-1.jpg" alt="Birthday Party Decoration" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Birthday Parties</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Colorful themes, balloon decorations, and fun setups for memorable birthday celebrations.</p>
+                        <div class="text-gold font-semibold">Starting from ₹8,000</div>
+                    </div>
+                </div>
+                
+                <!-- Corporate Events -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="resources/corporate-1.jpg" alt="Corporate Event Setup" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Corporate Events</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Professional setups for conferences, product launches, and corporate celebrations.</p>
+                        <div class="text-gold font-semibold">Starting from ₹15,000</div>
+                    </div>
+                </div>
+                
+                <!-- Religious Functions -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg scroll-reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="resources/traditional-1.jpg" alt="Religious Function Decoration" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Religious Functions</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Traditional decorations for religious ceremonies, festivals, and cultural events.</p>
+                        <div class="text-gold font-semibold">Starting from ₹12,000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 scroll-reveal">
+                <a href="services.html" class="bg-royal text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-800 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    View All Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-royal mb-6">
+                    Why Choose Us
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We go above and beyond to make your events extraordinary with our commitment to excellence and attention to detail.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gradient-to-br from-gold to-yellow-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-2">24/7 Service</h3>
+                    <p class="text-gray-600">Available round the clock for your emergency decoration needs</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gradient-to-br from-gold to-yellow-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-2">Custom Packages</h3>
+                    <p class="text-gray-600">Tailored decoration packages to suit your budget and preferences</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gradient-to-br from-gold to-yellow-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-2">Professional Team</h3>
+                    <p class="text-gray-600">Skilled decorators and event planners with years of experience</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="bg-gradient-to-br from-gold to-yellow-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-2">Quality Assurance</h3>
+                    <p class="text-gray-600">Premium materials and flawless execution guaranteed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Preview -->
+    <section class="py-20 bg-gradient-to-br from-royal to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    Ready to Create Magic?
+                </h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Contact us today to discuss your event decoration needs and get a customized quote.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="text-center">
+                        <div class="bg-gold text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Call Us</h3>
+                        <p class="opacity-90">073405 06208</p>
+                        <p class="text-sm opacity-75">Open 24 hours</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-gold text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Visit Us</h3>
+                        <p class="opacity-90">Lane Number 5, near Rr mart</p>
+                        <p class="opacity-90">Rani Sati Nagar, Jaipur</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-gold text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Email Us</h3>
+                        <p class="opacity-90">nathani.decorators@example.com</p>
+                        <p class="text-sm opacity-75">We reply within 2 hours</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="contact.html" class="bg-gold text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-yellow-500 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        Get Free Quote
+                    </a>
+                    <a href="gallery.html" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-royal transition-all duration-300">
+                        View Our Work
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-display font-bold mb-4">Nathani Decorators</h3>
+                <p class="text-gray-400 mb-4">Premium Tent House & Event Decoration Services</p>
+                <div class="text-gray-400 mb-4">
+                    <p>Lane Number 5, near Rr mart, Rani Sati Nagar, Nirman Nagar</p>
+                    <p>Brijlalpura, Jaipur, Rajasthan 302019</p>
+                </div>
+                <div class="text-gray-400 mb-6">
+                    <p>Phone: 073405 06208 | Open 24 hours</p>
+                </div>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-500 text-sm">
+                        © 2025 Nathani Decorators. All rights reserved. | Creating magical moments since 2010.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917340506208" target="_blank" class="whatsapp-float floating">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.888 1.213 3.087.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Nathani Decorators | Get Quote for Event Decoration in Jaipur</title>
+    <meta name="description" content="Contact Nathani Decorators for premium event decoration services in Jaipur. Get free quote, call 073405 06208, visit our office near Rr mart, Rani Sati Nagar.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'script': ['Dancing Script', 'cursive']
+                    },
+                    colors: {
+                        'royal': '#1e3a8a',
+                        'gold': '#f59e0b',
+                        'cream': '#fef7ed',
+                        'rose': '#fecdd3',
+                        'sage': '#84cc16',
+                        'maroon': '#7c2d12'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(45deg, #f59e0b, #fef7ed, #f59e0b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(245, 158, 11, 0.7)),
+                        url('resources/tent-1.jpg') center/cover no-repeat;
+            min-height: 60vh;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .form-input {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .form-input input,
+        .form-input select,
+        .form-input textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input input:focus,
+        .form-input select:focus,
+        .form-input textarea:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+        
+        .form-input label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 0.5rem;
+        }
+        
+        .form-input input:focus + label,
+        .form-input input:not(:placeholder-shown) + label,
+        .form-input select:focus + label,
+        .form-input select:not([value=""]) + label,
+        .form-input textarea:focus + label,
+        .form-input textarea:not(:placeholder-shown) + label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.875rem;
+            color: #f59e0b;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .contact-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            height: 400px;
+            background: #f3f4f6;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 0;
+        }
+        
+        .faq-question {
+            cursor: pointer;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #6b7280;
+            margin-top: 1rem;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .loading {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body text-gray-800 overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-display font-bold text-royal">Nathani Decorators</h1>
+                    <p class="text-sm text-gray-600">Premium Tent House Services</p>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-gold transition-colors duration-300">Home</a>
+                        <a href="services.html" class="text-gray-700 hover:text-gold transition-colors duration-300">Services</a>
+                        <a href="gallery.html" class="text-gray-700 hover:text-gold transition-colors duration-300">Gallery</a>
+                        <a href="contact.html" class="text-royal font-medium hover:text-gold transition-colors duration-300">Contact</a>
+                        <a href="tel:07340506208" class="bg-gold text-white px-6 py-2 rounded-full hover:bg-yellow-500 transition-colors duration-300">Call Now</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-gold focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-20 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-gold transition-colors duration-300">Home</a>
+                <a href="services.html" class="block text-gray-700 hover:text-gold transition-colors duration-300">Services</a>
+                <a href="gallery.html" class="block text-gray-700 hover:text-gold transition-colors duration-300">Gallery</a>
+                <a href="contact.html" class="block text-royal font-medium hover:text-gold transition-colors duration-300">Contact</a>
+                <a href="tel:07340506208" class="block bg-gold text-white px-6 py-2 rounded-full text-center hover:bg-yellow-500 transition-colors duration-300">Call Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero relative flex items-center justify-center">
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-display font-bold mb-6 gradient-text">
+                Get In Touch
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                Let's Create Something Beautiful Together
+            </p>
+            <p class="text-lg opacity-80 max-w-2xl mx-auto">
+                Ready to transform your event into an unforgettable experience? Contact us today for a personalized consultation and quote.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-royal mb-6">
+                    Contact Information
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Reach out to us through any of these channels. We're here to help make your event extraordinary.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="contact-card text-center scroll-reveal">
+                    <div class="contact-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-3">Phone</h3>
+                    <p class="text-gray-600 mb-2">073405 06208</p>
+                    <p class="text-sm text-gray-500">Open 24 hours</p>
+                    <a href="tel:07340506208" class="inline-block mt-4 bg-gold text-white px-6 py-2 rounded-full hover:bg-yellow-500 transition-colors duration-300">
+                        Call Now
+                    </a>
+                </div>
+                
+                <div class="contact-card text-center scroll-reveal">
+                    <div class="contact-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-3">Address</h3>
+                    <p class="text-gray-600 mb-2">Lane Number 5, near Rr mart</p>
+                    <p class="text-gray-600">Rani Sati Nagar, Nirman Nagar</p>
+                    <p class="text-gray-600">Brijlalpura, Jaipur, Rajasthan 302019</p>
+                    <button onclick="openMaps()" class="inline-block mt-4 bg-royal text-white px-6 py-2 rounded-full hover:bg-blue-800 transition-colors duration-300">
+                        Get Directions
+                    </button>
+                </div>
+                
+                <div class="contact-card text-center scroll-reveal">
+                    <div class="contact-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-royal mb-3">Email</h3>
+                    <p class="text-gray-600 mb-2">nathani.decorators@example.com</p>
+                    <p class="text-sm text-gray-500">We reply within 2 hours</p>
+                    <a href="mailto:nathani.decorators@example.com" class="inline-block mt-4 bg-sage text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Send Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section class="py-20 bg-gradient-to-br from-cream to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-royal mb-8">
+                        Get Free Quote
+                    </h2>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-input">
+                                <input type="text" id="name" name="name" placeholder=" " required>
+                                <label for="name">Full Name *</label>
+                                <div class="error-message" id="name-error"></div>
+                            </div>
+                            
+                            <div class="form-input">
+                                <input type="tel" id="phone" name="phone" placeholder=" " required>
+                                <label for="phone">Phone Number *</label>
+                                <div class="error-message" id="phone-error"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-input">
+                            <input type="email" id="email" name="email" placeholder=" ">
+                            <label for="email">Email Address</label>
+                            <div class="error-message" id="email-error"></div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-input">
+                                <select id="event-type" name="event-type" required>
+                                    <option value="">Select Event Type</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="birthday">Birthday Party</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="traditional">Religious Function</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <label for="event-type">Event Type *</label>
+                                <div class="error-message" id="event-type-error"></div>
+                            </div>
+                            
+                            <div class="form-input">
+                                <input type="date" id="event-date" name="event-date" placeholder=" ">
+                                <label for="event-date">Event Date</label>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-input">
+                                <input type="number" id="guest-count" name="guest-count" placeholder=" " min="10">
+                                <label for="guest-count">Expected Guest Count</label>
+                            </div>
+                            
+                            <div class="form-input">
+                                <input type="text" id="location" name="location" placeholder=" ">
+                                <label for="location">Event Location</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-input">
+                            <textarea id="message" name="message" rows="4" placeholder=" "></textarea>
+                            <label for="message">Additional Requirements</label>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="whatsapp" name="whatsapp" class="mr-3">
+                            <label for="whatsapp" class="text-gray-600">Contact me via WhatsApp</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gold text-white py-4 rounded-full text-lg font-semibold hover:bg-yellow-500 transition-colors duration-300 transform hover:scale-105">
+                            <span class="submit-text">Get Free Quote</span>
+                            <span class="loading">Sending...</span>
+                        </button>
+                        
+                        <div class="success-message" id="success-message">
+                            Thank you! Your message has been sent successfully. We'll contact you within 2 hours.
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Map -->
+                <div class="scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-royal mb-8">
+                        Find Us
+                    </h2>
+                    
+                    <div class="map-container mb-6">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3561.1234567890123!2d75.7844083145382!3d26.912456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4c1234567890%3A0x1234567890abcdef!2sRani%20Sati%20Nagar%2C%20Nirman%20Nagar%2C%20Jaipur!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-royal mb-4">Business Hours</h3>
+                        <div class="space-y-2 text-gray-600">
+                            <div class="flex justify-between">
+                                <span>Monday - Sunday</span>
+                                <span class="text-gold font-semibold">Open 24 hours</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Emergency Service</span>
+                                <span class="text-gold font-semibold">Available</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Consultation</span>
+                                <span class="text-gold font-semibold">By Appointment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-royal mb-6">
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Find answers to common questions about our decoration services and booking process.
+                </p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item scroll-reveal">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What's included in your decoration packages?</span>
+                        <svg class="faq-icon w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Our decoration packages typically include setup and teardown, basic lighting, floral arrangements, draping, and props. Specific inclusions vary by package type and can be customized based on your requirements.
+                    </div>
+                </div>
+                
+                <div class="faq-item scroll-reveal">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How far in advance should I book your services?</span>
+                        <svg class="faq-icon w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        We recommend booking at least 2-3 weeks in advance for regular events and 4-6 weeks for weddings and large corporate events. However, we can accommodate urgent requests depending on availability.
+                    </div>
+                </div>
+                
+                <div class="faq-item scroll-reveal">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do you provide setup and teardown services?</span>
+                        <svg class="faq-icon w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, all our packages include complete setup and teardown services. Our professional team handles everything from installation to removal, ensuring a hassle-free experience for you.
+                    </div>
+                </div>
+                
+                <div class="faq-item scroll-reveal">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What's your cancellation policy?</span>
+                        <svg class="faq-icon w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Cancellations made 7 days or more before the event receive a full refund minus a small processing fee. Cancellations within 7 days may have different refund policies depending on the preparation work already completed.
+                    </div>
+                </div>
+                
+                <div class="faq-item scroll-reveal">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do you work outside Jaipur?</span>
+                        <svg class="faq-icon w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        While our primary service area is Jaipur and surrounding regions, we do consider events in nearby cities. Additional travel charges may apply for locations outside our standard service area.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-br from-royal to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    Ready to Start Planning?
+                </h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Don't wait! The best events are planned well in advance. Contact us today to secure your date.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="tel:07340506208" class="bg-gold text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-yellow-500 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        Call: 073405 06208
+                    </a>
+                    <a href="https://wa.me/917340506208" target="_blank" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-royal transition-all duration-300">
+                        WhatsApp Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-display font-bold mb-4">Nathani Decorators</h3>
+                <p class="text-gray-400 mb-4">Premium Tent House & Event Decoration Services</p>
+                <div class="text-gray-400 mb-4">
+                    <p>Lane Number 5, near Rr mart, Rani Sati Nagar, Nirman Nagar</p>
+                    <p>Brijlalpura, Jaipur, Rajasthan 302019</p>
+                </div>
+                <div class="text-gray-400 mb-6">
+                    <p>Phone: 073405 06208 | Open 24 hours</p>
+                </div>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-500 text-sm">
+                        © 2025 Nathani Decorators. All rights reserved. | Creating magical moments since 2010.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917340506208" target="_blank" class="whatsapp-float floating">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.888 1.213 3.087.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <script>
+        // Contact form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initContactForm();
+            initFAQ();
+        });
+
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const submitText = form.querySelector('.submit-text');
+            const loadingText = form.querySelector('.loading');
+            const successMessage = document.getElementById('success-message');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateForm()) {
+                    // Show loading state
+                    submitText.style.display = 'none';
+                    loadingText.style.display = 'inline';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate form submission
+                    setTimeout(() => {
+                        // Hide loading state
+                        submitText.style.display = 'inline';
+                        loadingText.style.display = 'none';
+                        submitBtn.disabled = false;
+                        
+                        // Show success message
+                        successMessage.style.display = 'block';
+                        
+                        // Reset form
+                        form.reset();
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.style.display = 'none';
+                        }, 5000);
+                        
+                        // If WhatsApp is checked, open WhatsApp
+                        const whatsappCheckbox = document.getElementById('whatsapp');
+                        if (whatsappCheckbox.checked) {
+                            const phone = document.getElementById('phone').value;
+                            const name = document.getElementById('name').value;
+                            const eventType = document.getElementById('event-type').value;
+                            const message = `Hello, I'm ${name} interested in ${eventType} decoration services.`;
+                            window.open(`https://wa.me/917340506208?text=${encodeURIComponent(message)}`, '_blank');
+                        }
+                    }, 2000);
+                }
+            });
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = ['name', 'phone', 'event-type'];
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(fieldId + '-error');
+                
+                if (!field.value.trim()) {
+                    showError(fieldId, 'This field is required');
+                    isValid = false;
+                } else {
+                    hideError(fieldId);
+                }
+            });
+            
+            // Email validation
+            const emailField = document.getElementById('email');
+            const emailValue = emailField.value.trim();
+            if (emailValue && !isValidEmail(emailValue)) {
+                showError('email', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError('email');
+            }
+            
+            // Phone validation
+            const phoneField = document.getElementById('phone');
+            const phoneValue = phoneField.value.trim();
+            if (phoneValue && !isValidPhone(phoneValue)) {
+                showError('phone', 'Please enter a valid phone number');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + '-error');
+            
+            field.style.borderColor = '#ef4444';
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + '-error');
+            
+            field.style.borderColor = '#e5e7eb';
+            errorElement.style.display = 'none';
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function isValidPhone(phone) {
+            const phoneRegex = /^[0-9]{10}$/;
+            return phoneRegex.test(phone.replace(/[\s\-\+]/g, ''));
+        }
+
+        function initFAQ() {
+            // FAQ functionality is handled by toggleFAQ function
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function openMaps() {
+            const address = "Lane Number 5, near Rr mart, Rani Sati Nagar, Nirman Nagar, Brijlalpura, Jaipur, Rajasthan";
+            const encodedAddress = encodeURIComponent(address);
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodedAddress}`, '_blank');
+        }
+
+        // Add floating label functionality
+        document.querySelectorAll('.form-input input, .form-input select, .form-input textarea').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    this.classList.add('has-value');
+                } else {
+                    this.classList.remove('has-value');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
